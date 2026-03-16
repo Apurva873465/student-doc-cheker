@@ -3,12 +3,12 @@ import fs from "fs";
 import path from "path";
 
 const openrouter = new OpenAI({
-  baseURL: process.env.AI_INTEGRATIONS_OPENROUTER_BASE_URL,
-  apiKey: process.env.AI_INTEGRATIONS_OPENROUTER_API_KEY,
+  baseURL: "https://api.groq.com/openai/v1",
+  apiKey: process.env.GROQ_API_KEY,
 });
 
-const TEXT_MODEL = "meta-llama/llama-3.3-70b-instruct";
-const VISION_MODEL = "meta-llama/llama-3.2-11b-vision-instruct";
+const TEXT_MODEL = "llama-3.3-70b-versatile";
+const VISION_MODEL = "llama-3.2-11b-vision-preview";
 
 export type VerificationResult = {
   status: "verified" | "suspicious" | "pending";
